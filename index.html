@@ -229,7 +229,7 @@ function starLoop(){
 /* ===== SAO BAY KHI DI CHUỘT ===== */
 var trailEmo=['✨','💫','🌟','🧡'];
 
-/* ===== PHÁO HOA (đưa lên trước vì go() gọi tới) ===== */
+/* ===== PHÁO HOA ===== */
 var fc=byId('fireworks'),fx=null;
 try{if(fc)fx=fc.getContext('2d')}catch(e){}
 var sparks=[];
@@ -259,7 +259,6 @@ window.go=function(id){
 document.addEventListener('DOMContentLoaded',function(){
   try{starInit();addEventListener('resize',starInit);starLoop()}catch(e){}
   try{fwInit();addEventListener('resize',fwInit);fwLoop()}catch(e){}
-  try{burstFireworks(0)}catch(e){}
   runIntro();
 
   /* sao bay khi di chuột */
@@ -282,17 +281,19 @@ document.addEventListener('DOMContentLoaded',function(){
   }catch(e){}
 
   buildMem();
+  var track=byId('galTrack');
+  if(track)track.innerHTML=gallery.map(function(g){return '<div class="gal-item"><img src="'+g.src+'" loading="lazy" alt=""><p>'+g.cap+'</p></div>'}).join('');
 });
 
 /* ===== ĐẾM NGƯỢC + ĐẾM NGÀY BẠN ===== */
-// ⚠️ SỬA ngày bắt đầu làm bạn cho đúng (hiện tại ~475 ngày trước 13/12/2026)
-var FRIEND_START=new Date(2025,8,28); // (năm, tháng-1, ngày)
+// ⚠️ SỬA ngày bắt đầu làm bạn cho đúng
+var FRIEND_START=new Date(2025,8,28); // (năm, tháng-1, ngày) = 28/09/2025
 function tick(){
   try{
     var now=new Date(),next=new Date(now.getFullYear(),11,16);
     if(now>next)next=new Date(now.getFullYear()+1,11,16);
     var isToday=now.getMonth()===11&&now.getDate()===16;
-    var age=now.getFullYear()-2009;if(now<new Date(now.getFullYear(),11,16))age--;
+    var age=now.getFullYear()-2009; // ✅ đã bỏ age-- → luôn hiện 17 tuổi
     var badge=byId('ageBadge');if(badge)badge.textContent='🎂 16.12.2009 · '+age+' tuổi';
     var cd=byId('countdown');
     if(cd){
@@ -407,11 +408,7 @@ function spawn(m){var el=document.createElement('div');el.className='fall-item';
   el.innerHTML='<img src="'+m.src+'" loading="lazy" alt=""><div class="cap">'+m.cap+'</div>';
   byId('final-section').appendChild(el);setTimeout(function(){el.remove()},24000)}
 
-/* ===== GALLERY build + QUÀ ===== */
-document.addEventListener('DOMContentLoaded',function(){
-  var track=byId('galTrack');
-  if(track)track.innerHTML=gallery.map(function(g){return '<div class="gal-item"><img src="'+g.src+'" loading="lazy" alt=""><p>'+g.cap+'</p></div>'}).join('');
-});
+/* ===== QUÀ ===== */
 window.openGift=function(){byId('giftModal').style.display='flex';burstFireworks(10)};
 </script>
 </body>
