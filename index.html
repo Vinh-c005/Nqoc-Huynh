@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ngọc Huỳnh 🎂💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Quicksand',sans-serif;background:linear-gradient(160deg,#ffe6f0,#ffd9ec,#fff0f5,#ffe0f0);min-height:100vh;overflow-x:hidden;color:#5a3d5c}
+section{width:100%}
+
+/* ---- nhạc ---- */
+#musicBtn{position:fixed;top:14px;right:14px;z-index:99;background:#d63384;color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 12px rgba(214,51,132,.45)}
+#musicBtn.playing{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- đếm ngược ---- */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative}
+.hero-name{font-family:'Dancing Script',cursive;font-size:clamp(2.6rem,9vw,5rem);color:#d63384;text-shadow:0 3px 15px rgba(214,51,132,.3);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.06)}24%{transform:scale(1)}36%{transform:scale(1.05)}}
+.countdown{display:flex;gap:14px;margin:26px 0;flex-wrap:wrap;justify-content:center}
+.cd-box{background:rgba(255,255,255,.75);border-radius:16px;padding:14px 18px;min-width:76px;box-shadow:0 6px 20px rgba(214,51,132,.15)}
+.cd-box b{display:block;font-size:2rem;color:#d63384}
+.cd-box span{font-size:.8rem;color:#8a5a80}
+.hero-sub{font-size:1.05rem;color:#7a4a6d;max-width:500px;line-height:1.7}
+.btn{margin-top:26px;padding:13px 34px;border:none;border-radius:30px;background:linear-gradient(135deg,#d63384,#ff7eb3);color:#fff;font-size:1.05rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(214,51,132,.4);transition:transform .2s;font-family:'Quicksand'}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+
+/* ---- lật sách ---- */
+#book-section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 10px 60px;display:none}
+.book-title{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,6vw,2.6rem);color:#d63384;margin-bottom:24px;text-align:center}
+.book-wrap{perspective:1800px;width:min(430px,92vw);height:min(540px,72vh);position:relative}
+.page{position:absolute;inset:0;background:#fff;border-radius:14px;box-shadow:0 15px 40px rgba(0,0,0,.18);transform-origin:left center;transition:transform 1.1s cubic-bezier(.6,.1,.3,1);backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;cursor:pointer;border:6px solid #fff}
+.page img{width:100%;height:66%;object-fit:cover;border-radius:10px;loading:lazy}
+.caption{margin-top:14px;font-family:'Dancing Script',cursive;font-size:clamp(1rem,4vw,1.3rem);text-align:center;color:#7a4a6d;line-height:1.5}
+.page.flipped{transform:rotateY(-180deg)}
+.page-num{position:absolute;bottom:10px;right:14px;color:#c98bb0;font-size:.85rem}
+.hint{margin-top:18px;color:#b05a8a;font-size:.95rem;animation:nhay 1.4s infinite}
+@keyframes nhay{0%,100%{opacity:.5}50%{opacity:1}}
+.dots{display:flex;gap:9px;margin-top:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:#f0b8d5;transition:.3s}
+.dot.on{background:#d63384;transform:scale(1.35)}
+
+/* ---- thư ---- */
+#letter-section{min-height:100vh;display:none;align-items:center;justify-content:center;flex-direction:column;padding:40px 12px}
+.letter{background:repeating-linear-gradient(#fffdf7,#fffdf7 35px,#ffd9e4 36px);max-width:660px;width:100%;padding:48px 32px 36px;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.2);position:relative;transform:rotate(-.5deg);font-size:1.03rem;line-height:36px}
+.letter::before{content:"💌";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:2.8rem}
+.wish{margin-bottom:30px;opacity:0;transform:translateY(24px);transition:all 1s ease}
+.wish.show{opacity:1;transform:none}
+.wish h3{font-family:'Dancing Script',cursive;color:#d63384;font-size:1.5rem;margin-bottom:8px}
+.sign{text-align:right;font-family:'Dancing Script',cursive;color:#a83a76;font-size:1.3rem;margin-top:10px}
+.funny{font-style:italic;color:#9a6b8a}
+
+/* ---- màn cuối ---- */
+#final-section{min-height:100vh;display:none;position:relative;overflow:hidden;text-align:center}
+.big-title{position:relative;z-index:5;padding:20vh 10px 0;font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.4rem,9vw,6rem);color:#d63384;text-shadow:0 0 20px #fff,0 4px 18px rgba(214,51,132,.45);animation:puls 2.2s ease-in-out infinite}
+@keyframes puls{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.final-sub{position:relative;z-index:5;margin-top:16px;color:#8a4a70;font-size:1.1rem}
+.fall-item{position:absolute;top:-280px;z-index:2;animation:roi linear forwards;text-align:center;pointer-events:none}
+.fall-item img{width:clamp(80px,22vw,120px);height:clamp(80px,22vw,120px);object-fit:cover;border-radius:12px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.2);display:block;margin:0 auto}
+.fall-item .cap{font-family:'Dancing Script',cursive;font-size:.9rem;color:#8a4a70;background:rgba(255,255,255,.88);border-radius:8px;padding:3px 8px;margin-top:4px;white-space:nowrap}
+@keyframes roi{to{transform:translateY(125vh) rotate(340deg);opacity:.9}}
+
+/* ---- hộp quà ---- */
+#gift-area{position:relative;z-index:5;margin:50px auto 60px}
+#giftBtn{font-size:3.4rem;background:none;border:none;cursor:pointer;animation:jump 1.4s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+#giftModal{display:none;position:fixed;inset:0;z-index:100;background:rgba(90,40,70,.55);align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.gift-box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:30px 24px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.35);animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.gift-box img{width:100%;max-height:320px;object-fit:cover;border-radius:12px}
+.gift-box p{font-family:'Dancing Script',cursive;font-size:1.3rem;color:#d63384;margin:14px 0 18px;line-height:1.6}
+
+@media(max-width:480px){.cd-box{min-width:62px;padding:10px 12px}.cd-box b{font-size:1.5rem}}
+</style>
+</head>
+<body>
+
+<button id="musicBtn" title="Bật/tắt nhạc">🎵</button>
+
+<!-- MÀN 1: HERO + ĐẾM NGƯỢC -->
+<section id="hero">
+  <div class="hero-name">Happy Birthday<br>Phạm Ngọc Huỳnh 🎂</div>
+  <div class="countdown" id="countdown"></div>
+  <p class="hero-sub">Một ngày đặc biệt của một người bạn đặc biệt 💗<br>Cuộn xuống hoặc bấm nút để mở cuốn sổ kỷ niệm nhé...</p>
+  <button class="btn" onclick="showBook()">Mở sổ kỷ niệm 📖✨</button>
+</section>
+
+<!-- MÀN 2: LẬT SÁCH -->
+<section id="book-section">
+  <div class="book-title">✨ Kỷ niệm của tụi mình ✨</div>
+  <div class="book-wrap" id="book">
+    <div class="page" style="z-index:5">
+      <img src="anh1.jpg" alt="Ảnh 1" loading="lazy">
+      <div class="caption">Ngày đầu tiên gặp nhau — ai ngờ lại thành bạn thân đến giờ 🥹</div>
+      <div class="page-num">1/5</div>
+    </div>
+    <div class="page" style="z-index:4">
+      <img src="anh2.jpg" alt="Ảnh 2" loading="lazy">
+      <div class="caption">Ảnh này mày cười xinh lắm nè, lưu lại làm chứng cứ 🤭</div>
+      <div class="page-num">2/5</div>
+    </div>
+    <div class="page" style="z-index:3">
+      <img src="anh3.jpg" alt="Ảnh 3" loading="lazy">
+      <div class="caption">Học chung, ăn chung, cười đến đau bụng chung 🤣</div>
+      <div class="page-num">3/5</div>
+    </div>
+    <div class="page" style="z-index:2">
+      <img src="anh4.jpg" alt="Ảnh 4" loading="lazy">
+      <div class="caption">Những lần "gia đình" họp hành kéo dài 3 tiếng vì nói chuyện phiếm 💬</div>
+      <div class="page-num">4/5</div>
+    </div>
+    <div class="page" style="z-index:1">
+      <img src="anh5.jpg" alt="Ảnh 5" loading="lazy">
+      <div class="caption">Và rồi... có một điều đặc biệt đang chờ mày ở trang sau 👉💌</div>
+      <div class="page-num">5/5</div>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="hint" id="hint">👆 Chạm vào trang để lật nha</div>
+</section>
+
+<!-- MÀN 3: LÁ THƯ -->
+<section id="letter-section">
+  <div class="letter">
+    <div class="wish">
+      <h3>🌷 Btrangg dthw cute phô mai que</h3>
+      <p>Happy birthday Nqoc Huỳn 🎂💗</p>
+      <p>Tuổi mới chúc mày luôn vui vẻ, xinh đẹp, mạnh khỏe, học hành ngày càng tiến bộ. Đặc biệt là năm sau thi tốt nghiệp thật tốt, đạt điểm cao rồi đậu vào trường ĐH mày thích nhaaa. Với lại đừng có suy nghĩ tiêu cực quá, có chuyện gì bùn hay khó khăn thì cứ kể vs tụi tao nghe, đừng giữ trong lòng một mình. Tụi tao vẫn ở đây nghe mày tâm sự nek, có gì thì vẫn còn có tụi tao nữa.</p>
+      <p>Cảm ơn mày vì đã xuất hiện và đồng hành cùng tụi tao.🫶✨</p>
+      <div class="sign">— Btrangg dthw cute phô mai que 🧀</div>
+    </div>
+    <div class="wish">
+      <h3>🍚 Cháo Bỏ</h3>
+      <p>Happy bớt đây 🎉 (lời chúc miễn phí, quà thì chắc ăn nha 😜)</p>
+      <div class="sign">— Cháo Bỏ 🥣</div>
+    </div>
+    <div class="wish">
+      <h3>😎 David</h3>
+      <p class="funny">Từ từ viết ahihi... lời chúc đang trên đường giao đến, xin lỗi vì sự chậm trễ 🛵💨</p>
+      <div class="sign">— David ⏳</div>
+    </div>
+  </div>
+  <button class="btn" onclick="startFinal()">Tiếp nè 👉</button>
+</section>
+
+<!-- MÀN 4: KẾT -->
+<section id="final-section">
+  <div class="big-title">CHÚC MỪNG SINH NHẬT<br>NGỌC HUỲNH 🎂💗</div>
+  <p class="final-sub">16.12 · một ngày thế giới phải vui cùng mày ✨</p>
+  <div id="gift-area"><button id="giftBtn" title="Mở quà">🎁</button></div>
+</section>
+
+<!-- MODAL QUÀ -->
+<div id="giftModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="gift-box">
+    <img src="ky-niem1.jpg" alt="quà" loading="lazy">
+    <p>Quà bí mật: chính là tụi tao nè 🥰<br>Chúc tuổi 17 của mày rực rỡ như pháo hoa — Happy Birthday, Nqoc Huỳn! 🎆💗</p>
+    <button class="btn" onclick="document.getElementById('giftModal').style.display='none'">Đóng quà 💌</button>
+  </div>
+</div>
+
+<script>
+/* ===== CONFETTI NHẸ (thuần JS, không thư viện) ===== */
+function confetti(n=120){
+  const colors=['#d63384','#ff7eb3','#ffd166','#a0e7e0','#b5e48c','#c77dff'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');
+    c.style.cssText=`position:fixed;z-index:98;top:-12px;left:${Math.random()*100}vw;width:${6+Math.random()*7}px;height:${8+Math.random()*9}px;background:${colors[i%colors.length]};opacity:.9;border-radius:${Math.random()>.5?'50%':'2px'};pointer-events:none;transition:transform ${2.5+Math.random()*3}s linear,opacity 4s;transform:rotate(0deg)`;
+    document.body.appendChild(c);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translateY(110vh) rotate(${540+Math.random()*540}deg)`;c.style.opacity='0'}));
+    setTimeout(()=>c.remove(),6500);
+  }
+}
+confetti(130);
+
+/* ===== ĐẾM NGƯỢC 16/12 + TUỔI ===== */
+const target=new Date(2009,11,16);
+function tick(){
+  const now=new Date();
+  let next=new Date(now.getFullYear(),11,16);
+  if(now>new Date(next.getTime()+86400000)) next=new Date(now.getFullYear()+1,11,16);
+  const d=next-now, isToday=now.toDateString()===next.toDateString();
+  const cd=document.getElementById('countdown');
+  if(isToday){
+    cd.innerHTML=`<div class="cd-box" style="min-width:220px"><b style="font-size:1.4rem">🎂 HÔM NHÀT RỒI!!! 🎉</b><span>16/12 — ngày của Ngọc Huỳnh</span></div>`;
+  }else{
+    const days=~~(d/864e5),h=~~(d%864e5/36e5),m=~~(d%36e5/6e4),s=~~(d%6e4/1e3);
+    cd.innerHTML=[['Ngày',days],['Giờ',h],['Phút',m],['Giây',s]].map(([l,v])=>`<div class="cd-box"><b>${v}</b><span>${l}</span></div>`).join('');
+  }
+}
+tick(); setInterval(tick,1000);
+
+/* ===== NHẠC NỀN (đổi link file nhạc của bạn) ===== */
+const audio=new Audio('nhac.mp3'); audio.loop=true;
+const mBtn=document.getElementById('musicBtn');
+mBtn.onclick=()=>{ if(audio.paused){audio.play();mBtn.classList.add('playing')} else {audio.pause();mBtn.classList.remove('playing')} };
+
+/* ===== CHUYEN MAN HINH ===== */
+function show(el){document.querySelectorAll('section').forEach(s=>s.style.display='none');el.style.display='flex';el.scrollIntoView({behavior:'smooth'})}
+function showBook(){show(document.getElementById('book-section'))}
+
+/* ===== LẬT SÁCH (click + vuốt + phím) ===== */
+const pages=[...document.querySelectorAll('.page')];
+let cur=0;
+const dotsEl=document.getElementById('dots');
+pages.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' on':'');dotsEl.appendChild(d)});
+function setDots(){[...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i===Math.max(cur-1,0)))}
+function flip(){
+  if(cur>=pages.length)return;
+  pages[cur].classList.add('flipped');
+  cur++;
+  if(cur<pages.length){pages[cur].style.zIndex=10+cur;setDots()}
+  if(cur===pages.length){
+    document.getElementById('hint').textContent='💌 Sang phần thư nè...';
+    setTimeout(()=>{show(document.getElementById('letter-section'));revealWishes()},1300);
+  }
+}
+pages.forEach((p,i)=>p.addEventListener('click',()=>{if(i===cur)flip()}));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip()});
+let tx=0;
+document.getElementById('book').addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.getElementById('book').addEventListener('touchend',e=>{if(tx-e.changedTouches[0].clientX>40)flip()});
+
+/* ===== THƯ HIỆN DẦN ===== */
+function revealWishes(){
+  document.querySelectorAll('.wish').forEach((w,i)=>setTimeout(()=>w.classList.add('show'),i*900));
+}
+
+/* ===== MAN CUOI: ANH ROI ===== */
+const memories=[
+  {src:'ky-niem1.jpg',cap:'Kỷ niệm 1: hơi xấu trời mà vui dữ 🌧'},
+  {src:'ky-niem2.jpg',cap:'Kỷ niệm 2: ăn gì cũng ngon vì có nhau 🍜'},
+  {src:'ky-niem3.jpg',cap:'Kỷ niệm 3: pose hình lệch cả thế giới 😆'},
+  {src:'ky-niem4.jpg',cap:'Kỷ niệm 4: mày cười 1 cái, tụi tao cười 3 cái'},
+  {src:'ky-niem5.jpg',cap:'Kỷ niệm 5: còn nhiều kỷ niệm đang chờ phía trước ✨'},
+];
+function startFinal(){
+  const fs=document.getElementById('final-section');
+  show(fs); fs.style.display='block'; confetti(150);
+  memories.forEach((m,i)=>setTimeout(()=>spawn(m),1200+i*2600));
+  setInterval(()=>spawn(memories[~~(Math.random()*memories.length)]),3200);
+}
+function spawn(m){
+  const el=document.createElement('div');
+  el.className='fall-item';
+  el.style.left=Math.random()*78+3+'%';
+  el.style.animationDuration=(14+Math.random()*8)+'s';
+  el.innerHTML=`<img src="${m.src}" loading="lazy" alt="kỷ niệm"><div class="cap">${m.cap}</div>`;
+  document.getElementById('final-section').appendChild(el);
+  setTimeout(()=>el.remove(),24000);
+}
+
+/* ===== QUÀ BÍ MẬT ===== */
+document.getElementById('giftBtn').onclick=()=>{
+  document.getElementById('giftModal').style.display='flex';confetti(200);
+};
+</script>
+</body>
+</html>
