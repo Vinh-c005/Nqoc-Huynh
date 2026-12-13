@@ -84,14 +84,6 @@ section{position:relative;z-index:1;width:100%}
 .wish h3{font-family:'Dancing Script',cursive;color:#d63384;font-size:1.5rem;margin-bottom:8px}
 .sign{text-align:right;font-family:'Dancing Script',cursive;color:#a83a76;font-size:1.3rem;margin-top:10px}
 .funny{font-style:italic;color:#9a6b8a}
-#guestbook{max-width:680px;width:100%;margin:30px auto 0;background:rgba(255,255,255,.85);border-radius:14px;padding:24px;box-shadow:0 10px 30px rgba(214,51,132,.18)}
-#guestbook h3{font-family:'Dancing Script',cursive;color:#d63384;font-size:1.6rem;margin-bottom:14px}
-.gb-form{display:flex;gap:10px;flex-wrap:wrap}
-.gb-form input{flex:1;min-width:120px;padding:11px 14px;border:2px solid #f0b8d5;border-radius:24px;font-family:'Quicksand';font-size:.95rem;outline:none}
-.gb-form input:focus{border-color:#d63384}
-.gb-list{margin-top:16px;max-height:180px;overflow-y:auto;text-align:left}
-.gb-item{background:#fff0f6;border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:.95rem}
-.gb-item b{color:#d63384}
 
 /* game tim */
 #gameArea{position:relative;width:min(480px,92vw);height:min(420px,55vh);background:rgba(255,255,255,.75);border:3px dashed #f0b8d5;border-radius:18px;overflow:hidden;margin:0 auto}
@@ -189,7 +181,7 @@ section{position:relative;z-index:1;width:100%}
   </div>
 </section>
 
-<!-- MÀN 6: THƯ + SỔ KHÁCH -->
+<!-- MÀN 6: THƯ LỜI CHÚC -->
 <section id="letter-section" class="wrap" style="display:none">
   <div class="letter">
     <div class="wish"><h3>🌷 Btrangg dthw cute phô mai que</h3>
@@ -200,16 +192,7 @@ section{position:relative;z-index:1;width:100%}
     <div class="wish"><h3>🍚 Cháo Bỏ</h3><p>Happy bớt đây 🎉 (lời chúc miễn phí, quà thì chắc ăn nha 😜)</p><div class="sign">— Cháo Bỏ 🥣</div></div>
     <div class="wish"><h3>😎 David</h3><p class="funny">Từ từ viết ahihi... lời chúc đang trên đường giao đến, xin lỗi vì sự chậm trễ 🛵💨</p><div class="sign">— David ⏳</div></div>
   </div>
-  <div id="guestbook">
-    <h3>🖊️ Sổ khách — để lại vài lời cho Ngọc Huỳnh nè</h3>
-    <div class="gb-form">
-      <input id="gbName" placeholder="Tên của bạn..." maxlength="30">
-      <input id="gbMsg" placeholder="Lời chúc..." maxlength="200">
-      <button class="btn" onclick="addWish()">Gửi 💌</button>
-    </div>
-    <div class="gb-list" id="gbList"></div>
-  </div>
-  <button class="btn" onclick="go('game-section')" style="margin-top:26px">Chơi game kiếm quà 🎮🎁</button>
+  <button class="btn" onclick="go('game-section')" style="margin-top:26px">Còn một game dành riêng cho mày 🎮🎁</button>
 </section>
 
 <!-- MÀN 7: MINI GAME -->
@@ -293,7 +276,7 @@ function go(id){document.querySelectorAll('section').forEach(s=>s.style.display=
   confetti(30)}
 
 /* ===== HỘP THƯ 365 ĐIỀU ===== */
-// ✍️ THÊM/SỬA LỜI NHẮN Ở ĐÂY — mục tiêu: đủ 365 tờ, mỗi tờ kèm người gửi
+// ✍️ THÊM/SỬA LỜI NHẮN Ở ĐÂY — mỗi tờ: {m:'lời nhắn', f:'người gửi'}
 const NOTES=[
  {m:'Hôm nay cũng nhịn giận nhau nha, giận thì đừng quá 3 tiếng 😤',f:'Btrangg'},
  {m:'Mày xinh hơn mày nghĩ đó, đừng tự ti nữa nha 🌸',f:'Btrangg'},
@@ -304,15 +287,14 @@ const NOTES=[
  {m:'Ngủ sớm đi, đừng thức khuya lướt điện thoại nữa nha 🌙',f:'David'},
  {m:'Mày quan trọng với tụi tao hơn mày nghĩ á 💗',f:'Tụi tao'},
 ];
-// 👇 Phần này tự nhân bản danh sách lên đủ 365 tờ (lặp lại ngẫu nhiên + đánh số)
 let drawn=[];
 function drawNote(){
-  if(drawn.length>=NOTES.length)drawn=[]; // hết vòng thì xáo lại từ đầu
+  if(drawn.length>=NOTES.length)drawn=[];
   let i;do{i=~~(Math.random()*NOTES.length)}while(drawn.includes(i)&&drawn.length<NOTES.length);
   drawn.push(i);
   const n=NOTES[i],total=365;
   document.getElementById('noteCard').style.display='block';
-  document.getElementById('noteNo').textContent=`— TỜ SỐ ${drawn.length === NOTES.length ? total : ~~(Math.random()*total)+1} / ${total} —`;
+  document.getElementById('noteNo').textContent=`— TỜ SỐ ${~~(Math.random()*total)+1} / ${total} —`;
   document.getElementById('noteMsg').textContent='“'+n.m+'”';
   document.getElementById('noteFrom').textContent='— gửi từ: '+n.f+' —';
   document.getElementById('noteCount').textContent=`Mày đã rút ${drawn.length} tờ rồi nè. Vẫn còn nhiều lắm, cứ rút tiếp 😌`;
@@ -371,14 +353,6 @@ function galScroll(d){document.getElementById('galTrack').scrollBy({left:d*320,b
 
 /* ===== THƯ HIỆN DẦN ===== */
 function revealWishes(){document.querySelectorAll('.wish').forEach((w,i)=>setTimeout(()=>w.classList.add('show'),i*900))}
-
-/* ===== SỔ KHÁCH ===== */
-const GB_KEY='gb_ngoc_huynh';
-function loadGB(){return JSON.parse(localStorage.getItem(GB_KEY)||'[]')}
-function renderGB(){document.getElementById('gbList').innerHTML=loadGB().map(w=>`<div class="gb-item"><b>${w.n}:</b> ${w.m}</div>`).join('')||'<div class="gb-item">Chưa ai ký... mày là người đầu tiên nè 😆</div>'}
-function addWish(){const n=gbName.value.trim(),m=gbMsg.value.trim();if(!n||!m)return alert('Điền tên + lời chúc nha 🥺');
-  const d=loadGB();d.unshift({n,m});localStorage.setItem(GB_KEY,JSON.stringify(d));gbName.value=gbMsg.value='';renderGB();confetti(40)}
-renderGB();
 
 /* ===== PHÁO HOA ===== */
 const fc=document.getElementById('fireworks'),fx=fc.getContext('2d');let sparks=[];
