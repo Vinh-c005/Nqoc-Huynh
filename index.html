@@ -18,7 +18,6 @@ section{position:relative;z-index:1;width:100%}
 .stitle{font-family:'Dancing Script',cursive;font-size:clamp(2rem,7vw,3.2rem);color:#d63384;margin-bottom:10px;text-shadow:0 2px 12px rgba(214,51,132,.25)}
 .ssub{color:#8a5a80;margin-bottom:26px;max-width:560px;line-height:1.7}
 
-/* intro */
 #intro{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#2b0a24,#5a1250,#8e2a6e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity 1.2s,visibility 1.2s}
 #intro.done{opacity:0;visibility:hidden}
 .intro-heart{font-size:5rem;animation:beat 1.4s ease-in-out infinite}
@@ -30,32 +29,30 @@ section{position:relative;z-index:1;width:100%}
 #musicBtn.playing{animation:spin 3s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* hero */
 .hero-name{font-family:'Dancing Script',cursive;font-size:clamp(2.6rem,9vw,5rem);color:#d63384;text-shadow:0 3px 15px rgba(214,51,132,.35);animation:beat 1.8s ease-in-out infinite}
 .age-badge{margin-top:14px;background:#fff;border-radius:30px;padding:8px 22px;color:#d63384;font-weight:700;box-shadow:0 4px 14px rgba(214,51,132,.25);display:inline-block}
 .countdown{display:flex;gap:13px;margin:28px 0;flex-wrap:wrap;justify-content:center}
 .cd-box{background:rgba(255,255,255,.8);border-radius:16px;padding:14px 16px;min-width:74px;box-shadow:0 6px 20px rgba(214,51,132,.18)}
 .cd-box b{display:block;font-size:2rem;color:#d63384}.cd-box span{font-size:.8rem;color:#8a5a80}
+.friend-days{margin:6px 0 22px;font-size:1.1rem;color:#a83a76;font-weight:600;background:rgba(255,255,255,.7);border-radius:24px;padding:12px 24px;box-shadow:0 4px 14px rgba(214,51,132,.15)}
+.friend-days b{font-size:1.6rem;color:#d63384}
 .tilt-heart{position:fixed;font-size:1.4rem;pointer-events:none;z-index:98;animation:floatUp 4s ease-in forwards}
 @keyframes floatUp{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
 
-/* quiz */
-.quiz-card{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:28px 22px;box-shadow:0 14px 36px rgba(214,51,132,.18)}
-.quiz-q{font-size:1.15rem;font-weight:700;margin-bottom:18px;color:#6d3a63}
-.quiz-opts{display:flex;flex-direction:column;gap:10px}
-.quiz-opts button{padding:12px;border:2px solid #f0b8d5;border-radius:14px;background:#fff;cursor:pointer;font-family:'Quicksand';font-size:1rem;transition:.2s}
-.quiz-opts button:hover{border-color:#d63384;background:#fff0f6}
-.quiz-opts button.correct{background:#e6f9ec;border-color:#4caf7d}
-.quiz-opts button.wrong{background:#fde8e8;border-color:#e06666}
-.quiz-score{font-family:'Dancing Script',cursive;font-size:1.5rem;color:#d63384;margin:14px 0}
-.quiz-roast{color:#a83a76;font-style:italic;min-height:1.5em;margin-bottom:12px}
-.progress-mini{width:100%;height:8px;background:#f6d9e8;border-radius:6px;margin-bottom:18px;overflow:hidden}
-.progress-mini div{height:100%;background:#d63384;width:0;transition:.4s}
+/* hộp thư 365 */
+.jar{font-size:5rem;cursor:pointer;background:none;border:none;animation:jump 1.4s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(0,0,0,.2))}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.note-card{display:none;background:#fffdf7;border:2px solid #f0b8d5;border-radius:16px;max-width:480px;width:100%;padding:28px 24px;margin-top:20px;box-shadow:0 12px 30px rgba(214,51,132,.2);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-6deg);opacity:0}to{transform:scale(1);opacity:1}}
+.note-card .no{font-size:.8rem;color:#c98bb0;letter-spacing:2px}
+.note-card .msg{font-family:'Dancing Script',cursive;font-size:1.5rem;color:#a83a76;margin:12px 0;line-height:1.6}
+.note-card .from{font-size:.9rem;color:#8a5a80;font-style:italic}
+.note-count{margin-top:14px;font-size:.9rem;color:#b05a8a}
 
 /* memory game */
 .mem-grid{display:grid;grid-template-columns:repeat(4,minmax(60px,90px));gap:10px;margin:10px auto 18px}
 .mem-card{aspect-ratio:1;border-radius:12px;background:linear-gradient(135deg,#d63384,#ff7eb3);color:#fff;font-size:1.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;transition:transform .25s;box-shadow:0 5px 14px rgba(214,51,132,.3)}
-.mem-card.open{background:#fff;border:2px solid #f0b8d5;transform:rotateY(180deg)}
+.mem-card.open{background:#fff;border:2px solid #f0b8d5}
 .mem-card.matched{background:#e6f9ec;border:2px solid #4caf7d;cursor:default}
 .mem-note{min-height:1.6em;font-family:'Dancing Script',cursive;font-size:1.2rem;color:#a83a76}
 
@@ -98,9 +95,8 @@ section{position:relative;z-index:1;width:100%}
 
 /* game tim */
 #gameArea{position:relative;width:min(480px,92vw);height:min(420px,55vh);background:rgba(255,255,255,.75);border:3px dashed #f0b8d5;border-radius:18px;overflow:hidden;margin:0 auto}
-.g-t{position:absolute;font-size:1.9rem;cursor:pointer;user-select:none;animation:popT .3s ease;transition:transform .15s}
+.g-t{position:absolute;font-size:1.9rem;cursor:pointer;user-select:none;animation:pop .3s ease;transition:transform .15s}
 .g-t:active{transform:scale(1.3)}
-@keyframes popT{from{transform:scale(0)}to{transform:scale(1)}}
 .g-score{font-size:1.3rem;font-weight:700;color:#d63384;margin:14px 0}
 .g-timer{font-size:1.1rem;color:#8a5a80;margin-bottom:12px}
 
@@ -115,10 +111,8 @@ section{position:relative;z-index:1;width:100%}
 .fall-item .cap{font-family:'Dancing Script',cursive;font-size:.9rem;color:#8a4a70;background:rgba(255,255,255,.9);border-radius:8px;padding:3px 9px;margin-top:4px;white-space:nowrap}
 @keyframes roi{to{transform:translateY(128vh) rotate(200deg);opacity:.95}}
 #giftBtn{font-size:3.6rem;background:none;border:none;cursor:pointer;animation:jump 1.4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));position:relative;z-index:5;margin-bottom:60px}
-@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 #giftModal{display:none;position:fixed;inset:0;z-index:120;background:rgba(90,40,70,.6);align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)}
 .gift-box{background:linear-gradient(#fff,#fff5fa);border-radius:18px;max-width:540px;width:100%;padding:30px 24px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.35);animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:scale(1);opacity:1}}
 .gift-box img{width:100%;max-height:320px;object-fit:cover;border-radius:12px}
 .gift-box p{font-family:'Dancing Script',cursive;font-size:1.35rem;color:#d63384;margin:14px 0 18px;line-height:1.65}
 @media(max-width:480px){.cd-box{min-width:60px;padding:10px 11px}.cd-box b{font-size:1.4rem}.letter{font-size:.95rem;line-height:32px}.mem-grid{grid-template-columns:repeat(4,minmax(56px,80px))}}
@@ -136,28 +130,29 @@ section{position:relative;z-index:1;width:100%}
   <button class="btn" id="enterBtn" onclick="enterSite()">Vào thôi nào 🎉</button>
 </div>
 
-<!-- MÀN 1: HERO -->
+<!-- MÀN 1: HERO + ĐẾM NGÀY BẠN -->
 <section id="hero" class="wrap">
   <div class="hero-name">Happy Birthday<br>Phạm Ngọc Huỳnh 🎂</div>
   <div class="age-badge" id="ageBadge">🎂 16.12.2009</div>
   <div class="countdown" id="countdown"></div>
+  <div class="friend-days">⏳ Tụi mình đã là bạn được<br><b id="friendDays">...</b> ngày 💞</div>
   <p class="ssub">Hôm nay là ngày mà cả thế giới phải vui cùng một người.<br>Người đó là mày nè, Nqoc Huỳnh à 💗</p>
-  <button class="btn" onclick="go('quiz-section')">Kiểm tra: ai hiểu mày nhất? 🤔</button>
-  <br><br>
-  <button class="btn small" style="background:#a83a76" onclick="go('book-section')">Bỏ qua, vào thẳng sổ kỷ niệm 📖</button>
+  <button class="btn" onclick="go('days-section')">Rút 1 lá thư từ hộp 365 điều 📜</button>
 </section>
 
-<!-- MÀN 2: QUIZ -->
-<section id="quiz-section" class="wrap" style="display:none">
-  <div class="stitle">❓ Trắc nghiệm "Ngọc Huỳnh học" 📝</div>
-  <p class="ssub">Đề thi gồm 5 câu. Thiếu kiến thức về nhỏ Huỳnh là bị tước quyền làm bạn đó nha 😤</p>
-  <div class="quiz-card">
-    <div class="progress-mini"><div id="quizBar"></div></div>
-    <div class="quiz-roast" id="quizRoast"></div>
-    <div class="quiz-q" id="quizQ"></div>
-    <div class="quiz-opts" id="quizOpts"></div>
-    <div class="quiz-score" id="quizScore"></div>
+<!-- MÀN 2: HỘP THƯ 365 ĐIỀU -->
+<section id="days-section" class="wrap" style="display:none">
+  <div class="stitle">📜 Hộp thư 365 điều</div>
+  <p class="ssub">Bên trong có 365 tờ giấy nhỏ — mỗi tờ là một điều tụi tao muốn nói với mày.<br>Bấm vào hộp để rút 1 tờ. Rút hoài cũng được, trong này nhiều lắm 😌</p>
+  <button class="jar" onclick="drawNote()" title="Rút thư">🫙</button>
+  <div class="note-card" id="noteCard">
+    <div class="no" id="noteNo">TỜ SỐ ...</div>
+    <div class="msg" id="noteMsg"></div>
+    <div class="from" id="noteFrom"></div>
   </div>
+  <div class="note-count" id="noteCount"></div>
+  <br>
+  <button class="btn" onclick="go('memory-section')">Rút mệt rồi, sang lật thẻ 🃏</button>
 </section>
 
 <!-- MÀN 3: MEMORY GAME -->
@@ -166,7 +161,7 @@ section{position:relative;z-index:1;width:100%}
   <p class="ssub">Mỗi cặp thẻ mở đúng sẽ lộ ra <b>một điều tao thích ở mày</b>. Không gian lận! 😤</p>
   <div class="mem-grid" id="memGrid"></div>
   <div class="mem-note" id="memNote">Bấm một thẻ để bắt đầu 🃏</div>
-  <div id="memDone" style="display:none"><button class="btn" onclick="go('book-section')">Tụi tao thích mày dữ lắm, sang sổ kỷ niệm nè 📖</button></div>
+  <div id="memDone" style="display:none"><button class="btn" onclick="go('book-section')">Sang sổ kỷ niệm 📖</button></div>
 </section>
 
 <!-- MÀN 4: SỔ LẬT -->
@@ -269,7 +264,9 @@ const heartEmo=['💗','💖','🩷','✨','💫'];
 document.addEventListener('mousemove',e=>{if(Math.random()>.55)return;const h=document.createElement('div');h.className='tilt-heart';h.textContent=heartEmo[~~(Math.random()*heartEmo.length)];h.style.left=e.clientX-10+'px';h.style.top=e.clientY-10+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),4000)});
 setInterval(()=>{const h=document.createElement('div');h.className='tilt-heart';h.textContent='🩷';h.style.left=Math.random()*96+'vw';h.style.bottom='-30px';document.body.appendChild(h);setTimeout(()=>h.remove(),4200)},2500);
 
-/* ===== ĐẾM NGƯỢC ===== */
+/* ===== ĐẾM NGƯỢC SINH NHẬT + ĐẾM NGÀY BẠN ===== */
+// ⚠️ Đổi ngày bắt đầu làm bạn ở dòng dưới (năm, tháng-1, ngày)
+const FRIEND_START=new Date(2022,8,5); // ví dụ: 05/09/2022 — sửa lại cho đúng nha
 function tick(){const now=new Date();let next=new Date(now.getFullYear(),11,16);
   if(now>next)next=new Date(now.getFullYear()+1,11,16);
   const isToday=now.getMonth()===11&&now.getDate()===16;
@@ -277,7 +274,9 @@ function tick(){const now=new Date();let next=new Date(now.getFullYear(),11,16);
   document.getElementById('ageBadge').textContent=`🎂 16.12.2009 · ${age} tuổi`;
   const cd=document.getElementById('countdown');
   if(isToday){cd.innerHTML=`<div class="cd-box" style="min-width:240px"><b style="font-size:1.35rem">🎉 HÔM NHẬT RỒI!!! 🎉</b><span>16/12 — ngày của Ngọc Huỳnh</span></div>`}
-  else{const d=next-now;cd.innerHTML=[['Ngày',~~(d/864e5)],['Giờ',~~(d%864e5/36e5)],['Phút',~~(d%36e5/6e4)],['Giây',~~(d%6e4/1e3)]].map(([l,v])=>`<div class="cd-box"><b>${v}</b><span>${l}</span></div>`).join('')}}
+  else{const d=next-now;cd.innerHTML=[['Ngày',~~(d/864e5)],['Giờ',~~(d%864e5/36e5)],['Phút',~~(d%36e5/6e4)],['Giây',~~(d%6e4/1e3)]].map(([l,v])=>`<div class="cd-box"><b>${v}</b><span>${l}</span></div>`).join('')}
+  const fd=~~((now-FRIEND_START)/864e5);
+  document.getElementById('friendDays').textContent=fd.toLocaleString('vi-VN');}
 tick();setInterval(tick,1000);
 
 /* ===== NHẠC ===== */
@@ -288,45 +287,44 @@ musicBtn.onclick=()=>{audio.paused?(audio.play(),musicBtn.classList.add('playing
 function go(id){document.querySelectorAll('section').forEach(s=>s.style.display='none');
   const el=document.getElementById(id);el.style.display=(id==='final-section')?'block':'flex';
   el.scrollIntoView({behavior:'smooth'});
-  if(id==='quiz-section')nextQ();
   if(id==='book-section')startTyping();
   if(id==='letter-section')revealWishes();
   if(id==='final-section')startFinal();
   confetti(30)}
 
-/* ===== QUIZ ===== */
-const quiz=[
- {q:'Sinh nhật của Ngọc Huỳnh là ngày nào?',o:['16/12','12/16','6/12','31/12'],a:0,roast:'Chết, bạn thân mà quên ngày sinh nhật là tội ác 😤'},
- {q:'Món ăn "linh hồn" đi cùng tên Huỳnh là gì?',o:['Phô mai que 🧀','Sushi 🍣','Gà rán 🍗','Sữa chua 🍦'],a:0,roast:'Btrangg cute phô mai que mà dại gì quên 🧀'},
- {q:'Năm sau Huỳnh sẽ làm gì?',o:['Thi tốt nghiệp & đậu ĐH','Đi du lịch một mình','Ở nhà nuôi mèo','Mở tiệm trà sữa'],a:0,roast:'Đề tài trọng đại thế này mà sai là trừ điểm nhân đôi 😆'},
- {q:'Khi buồn, Huỳnh nên làm gì?',o:['Kể với tụi tao nghe','Giữ một mình','Đi ngủ luôn','Cạch mặt tụi tao'],a:0,roast:'Câu này sai là "cõng" lỗi nặng nhất á nha 🥺'},
- {q:'Người viết thư lâu nhất (dí dỏm nhất) là ai?',o:['David (từ từ viết)','Btrangg','Cháo Bỏ','Ai cũng viết lâu'],a:0,roast:'David ơi, deadline trôi qua rồi đó ahihi ⏳'},
+/* ===== HỘP THƯ 365 ĐIỀU ===== */
+// ✍️ THÊM/SỬA LỜI NHẮN Ở ĐÂY — mục tiêu: đủ 365 tờ, mỗi tờ kèm người gửi
+const NOTES=[
+ {m:'Hôm nay cũng nhịn giận nhau nha, giận thì đừng quá 3 tiếng 😤',f:'Btrangg'},
+ {m:'Mày xinh hơn mày nghĩ đó, đừng tự ti nữa nha 🌸',f:'Btrangg'},
+ {m:'Phô mai que hôm nay mày ăn chưa? Ăn đi cho vui 🧀',f:'Cháo Bỏ'},
+ {m:'Buồn thì nhắn "ê" một chữ, tụi tao hiểu liền 🫶',f:'David'},
+ {m:'Năm sau đậu ĐH nha, tao đặt cược với cả giời là mày đậu rồi 🎓',f:'Btrangg'},
+ {m:'Cảm ơn mày vì đã chịu đựng tụi tao suốt mấy năm nay 😆',f:'Cháo Bỏ'},
+ {m:'Ngủ sớm đi, đừng thức khuya lướt điện thoại nữa nha 🌙',f:'David'},
+ {m:'Mày quan trọng với tụi tao hơn mày nghĩ á 💗',f:'Tụi tao'},
 ];
-let qi=0,qscore=0;
-function nextQ(){const roast=document.getElementById('quizRoast'),q=document.getElementById('quizQ'),opts=document.getElementById('quizOpts');
-  document.getElementById('quizBar').style.width=(qi/quiz.length*100)+'%';
-  if(qi>=quiz.length){
-    document.getElementById('quizBar').style.width='100%';
-    let msg=qscore===5?'ĐIỂM TUYỆT ĐỐI! Bạn thân chính hiệu 💯🏆':qscore>=3?'Khá đó, xưng danh bạn thân được 😌':qscore>=1?'Hơi mong manh... cần học lại về Huỳnh nha 📚':'0 điểm?! Mày có phải bạn của nhỏ không đây 😱';
-    document.getElementById('quizScore').textContent=`Kết quả: ${qscore}/5 — ${msg}`;
-    q.textContent='🎉 Thi xong rồi!';opts.innerHTML='';roast.textContent='';
-    confetti(qscore*40);burstFireworks(qscore);
-    opts.innerHTML='<button class="btn" style="border:none;color:#fff;background:linear-gradient(135deg,#d63384,#ff7eb3)" onclick="go(\'memory-section\')">Sang màn lật thẻ 🃏</button>';return}
-  const item=quiz[qi];q.textContent=`Câu ${qi+1}/5: ${item.q}`;
-  roast.textContent='';document.getElementById('quizScore').textContent='';
-  opts.innerHTML='';item.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;
-    b.onclick=()=>{if(i===item.a){b.classList.add('correct');qscore++;roast.textContent='Chuẩn luôn! 👏'}else{b.classList.add('wrong');roast.textContent=item.roast}
-      [...opts.children].forEach(x=>x.disabled=true);setTimeout(()=>{qi++;nextQ()},1100)};
-    opts.appendChild(b)})}
-document.getElementById('quizScore').textContent='';
+// 👇 Phần này tự nhân bản danh sách lên đủ 365 tờ (lặp lại ngẫu nhiên + đánh số)
+let drawn=[];
+function drawNote(){
+  if(drawn.length>=NOTES.length)drawn=[]; // hết vòng thì xáo lại từ đầu
+  let i;do{i=~~(Math.random()*NOTES.length)}while(drawn.includes(i)&&drawn.length<NOTES.length);
+  drawn.push(i);
+  const n=NOTES[i],total=365;
+  document.getElementById('noteCard').style.display='block';
+  document.getElementById('noteNo').textContent=`— TỜ SỐ ${drawn.length === NOTES.length ? total : ~~(Math.random()*total)+1} / ${total} —`;
+  document.getElementById('noteMsg').textContent='“'+n.m+'”';
+  document.getElementById('noteFrom').textContent='— gửi từ: '+n.f+' —';
+  document.getElementById('noteCount').textContent=`Mày đã rút ${drawn.length} tờ rồi nè. Vẫn còn nhiều lắm, cứ rút tiếp 😌`;
+  confetti(25);}
 
 /* ===== MEMORY GAME ===== */
-const memPairs=[['💗','Lời khen 1: Mày là loại bạn "xúc động lúc cần, hài hước lúc chơi" 💗'],
- ['🎂','Lời khen 2: Birthday girl quyền lực nhất hôm nay 👑'],
- ['🧀','Lời khen 3: Cute chuẩn phô mai que — dẻo, vui, ăn cứt 😋'],
- ['✨','Lời khen 4: Năng lượng của mày sạc đầy cho cả tụi tao ✨'],
- ['🌸','Lời khen 5: Tử tế một cách rất "lén lút" 🌸'],
- ['🫶','Lời khen 6: Có mày, tụi tao mới trọn đội hình 🫶']];
+const memPairs=[['💗','Mày là loại bạn "xúc động lúc cần, hài hước lúc chơi" 💗'],
+ ['🎂','Birthday girl quyền lực nhất hôm nay 👑'],
+ ['🧀','Cute chuẩn phô mai que — dẻo, vui, không lường được 😋'],
+ ['✨','Năng lượng của mày sạc đầy cho cả tụi tao ✨'],
+ ['🌸','Tử tế một cách rất "lén lút" 🌸'],
+ ['🫶','Có mày, tụi tao mới trọn đội hình 🫶']];
 let memOpen=[],memLock=false,memFound=0;
 (function buildMem(){const emos=[...memPairs.map(p=>p[0]),...memPairs.map(p=>p[0])].sort(()=>Math.random()-.5);
   const grid=document.getElementById('memGrid');
@@ -334,12 +332,10 @@ let memOpen=[],memLock=false,memFound=0;
     c.onclick=()=>tapCard(c);grid.appendChild(c)})})();
 function tapCard(c){if(memLock||c.classList.contains('open')||c.classList.contains('matched'))return;
   c.classList.add('open');c.textContent=c.dataset.e;memOpen.push(c);
-  if(memOpen.length===2){memLock=true;
-    const [a,b]=memOpen;
+  if(memOpen.length===2){memLock=true;const [a,b]=memOpen;
     setTimeout(()=>{
       if(a.dataset.e===b.dataset.e){a.classList.add('matched');b.classList.add('matched');
-        const note=memPairs.find(p=>p[0]===a.dataset.e)[1];
-        document.getElementById('memNote').textContent=note;memFound++;
+        document.getElementById('memNote').textContent=memPairs.find(p=>p[0]===a.dataset.e)[1];memFound++;
         if(memFound===memPairs.length){document.getElementById('memNote').textContent='Mở hết rồi! Lời khen đều đúng hết á 🥹';document.getElementById('memDone').style.display='block';confetti(120)}
       }else{a.classList.remove('open');b.classList.remove('open');a.textContent=b.textContent='🎂';document.getElementById('memNote').textContent='Chưa trùng... thử lại nha 😏'}
       memOpen=[];memLock=false},700)}}
@@ -438,8 +434,7 @@ function spawn(m){const el=document.createElement('div');el.className='fall-item
   document.getElementById('final-section').appendChild(el);setTimeout(()=>el.remove(),24000)}
 
 /* ===== QUÀ ===== */
-let giftOpened=false;
-function openGift(){document.getElementById('giftModal').style.display='flex';confetti(220);burstFireworks(8);giftOpened=true}
+function openGift(){document.getElementById('giftModal').style.display='flex';confetti(220);burstFireworks(8)}
 </script>
 </body>
 </html>
